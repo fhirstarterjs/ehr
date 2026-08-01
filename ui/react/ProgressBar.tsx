@@ -5,6 +5,8 @@ export const ProgressBar = ({
    percent,
    label,
    showStatus = true,
+   showProgress = true,
+   showPercentage = false,
    header,
    footer,
    panelClass,
@@ -13,18 +15,21 @@ export const ProgressBar = ({
    <div className="fs-ehr-overlay">
       <div className={`fs-ehr-panel${panelClass ? ` ${panelClass}` : ""}`}>
          {header ? <div className="fs-ehr-header">{header}</div> : null}
-         <div
-            className="fs-ehr-track"
-            role="progressbar"
-            aria-valuenow={Math.round(percent)}
-            aria-valuemin={0}
-            aria-valuemax={100}
-         >
+         {showProgress || showPercentage ? (
             <div
-               className={`fs-ehr-fill${fillClass ? ` ${fillClass}` : ""}`}
-               style={{ width: `${percent}%` }}
-            />
-         </div>
+               className={`fs-ehr-track${showProgress ? "" : " fs-ehr-track--bare"}`}
+               role="progressbar"
+               aria-valuenow={Math.round(percent)}
+               aria-valuemin={0}
+               aria-valuemax={100}
+            >
+               <div
+                  className={`fs-ehr-fill${fillClass ? ` ${fillClass}` : ""}`}
+                  style={{ width: `${percent}%` }}
+               />
+               {showPercentage ? <span className="fs-ehr-percent">{Math.round(percent)}%</span> : null}
+            </div>
+         ) : null}
          {showStatus ? <div className="fs-ehr-label">{label ?? "Loading…"}</div> : null}
          {footer}
       </div>
